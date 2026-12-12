@@ -1,0 +1,59 @@
+.fill>span{transform-origin:left center}
+.tab-frame{overflow-x:clip}
+/* System WebView paints a rectangular touch overlay by default. Keep the normal
+   :focus-visible outline from app.css for keyboards and switch access. */
+:root{-webkit-tap-highlight-color:transparent}
+@media(pointer:coarse){
+  :where(button:not(:disabled),summary,a[href],[role="button"]):active{box-shadow:inset 0 0 0 2px var(--ink)}
+}
+#workspace-tabs{
+  --tab-padding:12px;--tab-gap:6px;--tab-x:0px;
+  --tab-glow:0 3px 16px -10px var(--ink);
+  display:grid;grid-template-columns:repeat(3,minmax(0,180px));
+  justify-content:center;align-items:stretch;gap:var(--tab-gap);
+  padding-inline:var(--tab-padding);isolation:isolate
+}
+@media(max-width:700px){#workspace-tabs{--tab-padding:6px}}
+#workspace-tabs[data-active="1"]{--tab-x:calc(100% + var(--tab-gap))}
+#workspace-tabs[data-active="2"]{--tab-x:calc(200% + var(--tab-gap) + var(--tab-gap))}
+:root.dark #workspace-tabs{--tab-glow:0 0 18px -9px var(--ink)}
+/* The pill and first tab share the same grid cell. Its size and baseline are
+   always the buttons' actual size, including after rotation or text scaling. */
+#workspace-tabs::before{
+  content:"";grid-area:1/1;z-index:0;pointer-events:none;box-sizing:border-box;
+  transform:translate3d(var(--tab-x),0,0);border-radius:12px;
+  background:linear-gradient(180deg,var(--wash),var(--panel));border:1px solid var(--line);
+  border-top-color:var(--trim);box-shadow:var(--tab-glow)
+}
+/* A moving pill must stay visible behind every label, not just the selected
+   one. The stationary hit targets do not scale or acquire sticky touch hover. */
+#workspace-tabs button{
+  grid-row:1;position:relative;z-index:1;width:100%;min-width:0;max-width:none;
+  background:transparent;border-color:transparent;box-shadow:none;transform:none;transition:none;
+  touch-action:manipulation
+}
+#workspace-tabs #tab-library{grid-column:1}
+#workspace-tabs #tab-import{grid-column:2}
+#workspace-tabs #tab-create{grid-column:3}
+#workspace-tabs button[aria-selected=true]>span{color:var(--trim)}
+#workspace-tabs button:active>span{opacity:.65}
+#workspace-tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+@media(hover:hover) and (pointer:fine){#workspace-tabs button:hover>span{color:var(--trim)}}
+@media (prefers-reduced-motion:no-preference){
+  /* Native transform transitions retarget from the visible position on rapid taps;
+     there are no queued animation callbacks and panel selection is immediate. */
+  #workspace-tabs::before{transition:transform 210ms cubic-bezier(.2,.72,.27,1)}
+  #workspace-tabs button>span{transition:color 120ms ease-out}
+  button:not(:disabled),.test-share-options>summary{transition:transform 135ms ease-out}
+  button:not(:disabled):active,.test-share-options>summary:active{transform:scale(.96)}
+  :is(.theme-modal,.attempt-block-picker)[open]{animation:menu-arrive 225ms cubic-bezier(.19,.77,.27,1)}
+  :is(.theme-modal,.attempt-block-picker)[open]::backdrop{animation:veil-arrive 175ms ease-out}
+  .test-share-options[open]>.test-share-formats,.test-folder-form,#theme-panel:not([hidden])>.theme-panel-inner{animation:detail-arrive 215ms cubic-bezier(.19,.77,.27,1)}
+  @keyframes menu-arrive{from{opacity:.5;transform:translateY(13px) scale(.975)}to{opacity:1;transform:none}}
+  @keyframes veil-arrive{from{opacity:.35}to{opacity:1}}
+  @keyframes detail-arrive{from{opacity:.58;transform:translateY(-7px)}to{opacity:1;transform:none}}
+}
+@media (forced-colors:active){
+  #workspace-tabs::before{border-color:Highlight;box-shadow:none}
+  #workspace-tabs button[aria-selected=true]{color:Highlight}
+}

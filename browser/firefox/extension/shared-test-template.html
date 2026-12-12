@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<title>%%TITLE%%</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light dark;--bg:#edf3ee;--fg:#18332a;--card:#fff;--line:#cbd9d0;--accent:#155747;--soft:#dfefe5;--inverse:#fff} @media(prefers-color-scheme:dark){:root{--bg:#101d18;--fg:#e4f2e9;--card:#172720;--line:#456055;--accent:#a2e2c7;--soft:#263f35;--inverse:#102b22}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,760px);margin:auto;padding:clamp(12px,4vw,36px)} header{margin-bottom:20px} header h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15;margin:.25rem 0;overflow-wrap:anywhere} small{color:var(--accent)}
+section{padding:clamp(14px,4vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--card)}
+h2{font-size:clamp(1.23rem,4.2vw,1.85rem);line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit} button{min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;cursor:pointer} button.primary{background:var(--accent);border-color:var(--accent);color:var(--inverse);font-weight:750}
+button:disabled{opacity:.55;cursor:default} :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.answers{display:grid;gap:8px;min-width:0} .row{padding:10px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap} .row input[type=radio],.row input[type=checkbox]{margin-right:8px;accent-color:var(--accent)} .row img{margin-top:8px}
+input[type=text],select{width:100%;min-height:44px;padding:9px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:9px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .result{border-left:3px solid var(--accent);background:var(--soft);padding:10px;margin-top:14px;white-space:pre-wrap}
+img{display:block;max-width:100%;max-height:58vh;object-fit:contain} .point{display:table;position:relative;line-height:0;max-width:100%;cursor:crosshair;margin:auto} .point span,.point svg{position:absolute;pointer-events:none}
+.point span{width:16px;height:16px;border:2px solid white;box-shadow:0 0 0 1px #111;border-radius:99px;background:#d73946;transform:translate(-50%,-50%)} .point svg{inset:0;width:100%;height:100%;fill:#59dc7655;stroke:#0b8d35;stroke-width:2}
+.order{display:flex;align-items:center;gap:8px}.order span{flex:1}
+.figures{display:flex;gap:8px;flex-wrap:wrap} figure{margin:0;padding:5px;border:1px solid var(--line);border-radius:8px} figure img{max-width:110px;max-height:100px} [hidden]{display:none!important}
+#external-test-block:not([hidden]){display:block;margin:.55rem 0 1rem;max-width:100%}.attempt-modes{margin:.65rem 0;padding:.45rem .75rem;border:1px solid var(--line);border-radius:.7rem}.attempt-modes label{display:flex;align-items:center;gap:.55rem;padding:.28rem 0}.portable-count:not([hidden]){display:grid;gap:.3rem;margin:.7rem 0}.portable-count input{max-width:7rem}.shared-source-credits{margin:1rem 0;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow-wrap:anywhere}.shared-source-credits summary{cursor:pointer;font-weight:700}.source-credit{margin:.6rem 0;padding:.6rem;border-top:1px solid var(--line)}.source-credit img{width:min(100%,270px)}.source-payment{white-space:pre-wrap}
+.shared-question-heading{font-size:clamp(1.23rem,4.2vw,1.85rem);font-weight:700;line-height:1.4;margin:.55rem 0 1rem}
+.question-layout-literal{white-space:pre-wrap}.question-layout-rich{font-size:1.04rem;font-weight:500;line-height:1.55}
+.question-layout .question-scheme{display:grid;gap:.12em;background:var(--soft);border-inline-start:2px solid var(--accent);border-radius:.28rem;padding:.3em .65em;width:fit-content;margin:.55em 0;color:var(--accent)}
+.question-layout .question-scheme strong{white-space:pre-wrap}.question-layout p{margin:.3em 0}
+</style><script type="application/json" id="testbind-credits">%%CREDITS%%</script>
+</head>
+<body><main><header><small>Автономный тренажёр</small><h1>%%TITLE%%</h1></header><section id="screen"></section>%%CREDIT_MARKUP%%</main>
+<script type="application/json" id="cards-test">%%BANK%%</script>
+<script type="application/json" id="cards-grading">%%GRADE%%</script>
+<script>
+"use strict";
+const bank=JSON.parse(document.getElementById("cards-test").textContent),screen=document.getElementById("screen");
+const grading=JSON.parse(document.getElementById("cards-grading").textContent);
+let deck=bank.slice(),activeRows=bank,index=0,passed=0,missed=[],activeScope=0,retrying=false;
+const el=(tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;return n};
+const btn=(text,action,cl)=>{const n=el("button",text,cl);n.type="button";n.onclick=action;return n};
+const indices=n=>Array.from({length:n},(_,i)=>i);
+function shuffled(n){const a=indices(n);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+%%PLAN%%
+const normal=v=>v.normalize("NFKC").toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"").trim();
+function picture(value,alt){
+ if(typeof value!=="string"||value.length>700000||!/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(value))return "";
+ const img=el("img");img.src=value;img.alt=alt;return img;
+}
+function inside(x,y,points){
+ let hit=false;
+ for(let i=0,j=points.length-1;i<points.length;j=i++){
+  const [a,b]=points[j],[c,d]=points[i], cross=(x-a)*(d-b)-(y-b)*(c-a);
+  if((a!==c||b!==d)&&Math.abs(cross)<1e-5&&x>=Math.min(a,c)&&x<=Math.max(a,c)&&y>=Math.min(b,d)&&y<=Math.max(b,d))return true;
+  if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;
+ }
+ return hit;
+}
+function play(){
+ const q=deck[index];if(!q){finish();return}
+ const heading=el("div",null,"shared-question-heading"),responses=el("div",null,"answers"),feedback=el("div",null,"result"),actions=el("div",null,"actions");
+ heading.setAttribute("role","heading");heading.setAttribute("aria-level","2");drawQuestionLayout(heading,q);
+ feedback.setAttribute("role","status");feedback.hidden=true;
+ screen.replaceChildren(el("small","Вопрос "+(index+1)+" из "+deck.length+(q.block?" · "+q.block:"")),heading);
+ if(q.image&&q.type!=="point"){const im=picture(q.image,"Изображение к вопросу");if(im)screen.append(im)}
+ screen.append(responses,feedback,actions);
+ const go=()=>{index++;play();window.scrollTo(0,0)};
+ const check=btn("Проверить",()=>verify(), "primary"), next=btn(index+1===deck.length?"Результат":"Дальше",go,"primary");
+ next.hidden=true;let handled=false;
+ function mark(ok,details=""){
+  handled=true;
+  if(ok)passed++;else missed.push(q);
+  responses.querySelectorAll("button,input,select,textarea").forEach(n=>n.disabled=true);
+  check.hidden=true;next.hidden=false;
+  feedback.hidden=false;feedback.textContent=(ok?"Верно":"Неверно")+(details?"\n"+details:"")+(q.explanation?"\n"+q.explanation:"");
+  if(q.answerImage){const im=picture(q.answerImage,"Иллюстрация к верному ответу");if(im)feedback.append(im)}
+ }
+ function verify(){if(handled)return;const result=evaluate();if(result==null){feedback.hidden=false;feedback.textContent="Сначала дай ответ.";return}mark(result.ok,result.note);}
+ actions.append(check,next);
+ let evaluate=()=>null;
+ if(q.type==="oral"){
+  check.hidden=true;const revealed=el("p",q.answer,"result");revealed.hidden=true;const show=btn("Показать ответ",()=>{show.hidden=true;revealed.hidden=false;know.hidden=again.hidden=false;},"primary");
+  const know=btn("Знаю",()=>{mark(true);know.hidden=again.hidden=true}),again=btn("Повторить",()=>{mark(false);know.hidden=again.hidden=true});
+  know.hidden=again.hidden=true;responses.append(el("small",q.section),show,revealed,know,again);return;
+ }
+ if(q.type==="free"){
+  const input=el("input");input.type="text";input.autocomplete="off";input.placeholder="Короткий ответ";input.setAttribute("aria-label","Ответ");
+  responses.append(input);input.onkeydown=e=>{if(e.key==="Enter")verify();};
+  evaluate=()=>input.value.trim()?{ok:q.accepted.some(x=>normal(x)===normal(input.value)),note:"Ответ: "+q.accepted.join("; ")}:null;return;
+ }
+ if(q.type==="order"){
+  const order=shuffled(q.steps.length),rows=el("div",null,"answers");responses.append(rows);
+  function paint(){rows.replaceChildren();order.forEach((value,i)=>{
+   const row=el("div",null,"row order");row.append(el("span",(i+1)+". "+q.steps[value]));
+   for(const direction of [-1,1]){const to=i+direction;const button=btn(direction<0?"↑":"↓",()=>{[order[i],order[to]]=[order[to],order[i]];paint()});button.disabled=to<0||to>=order.length;button.setAttribute("aria-label","Переместить пункт "+(i+1)+(direction<0?" вверх":" вниз"));row.append(button)}
+   rows.append(row);
+  });}paint();
+  evaluate=()=>({ok:order.every((v,i)=>q.steps[v]===q.steps[i]),note:"Порядок: "+q.steps.join(" → ")});return;
+ }
+ if(q.type==="match"){
+  const order=shuffled(q.right.length),short=k=>q.right[k]||"Картинка "+(order.indexOf(k)+1);
+  if(q.rightImages?.some(Boolean)){
+   const figs=el("div",null,"figures");for(const k of order){const im=picture(q.rightImages[k],short(k));if(im){const f=el("figure");f.append(im,el("figcaption",short(k)));figs.append(f)}}
+   responses.append(figs);
+  }
+  const selects=q.left.map((l,i)=>{
+   const row=el("label",null,"row");row.append(el("div",l.text||"Пункт "+(i+1)));const pic=picture(l.image,"Изображение пункта "+(i+1));if(pic)row.append(pic);
+   const select=el("select");select.setAttribute("aria-label","Ответ к пункту "+(i+1));select.add(new Option("Выбрать пару",""));
+   for(const k of order)select.add(new Option(short(k),String(k)));
+   row.append(select);responses.append(row);return select;
+  });
+  evaluate=()=>selects.some(x=>x.value==="")?null:{ok:q.left.every((l,i)=>{const k=Number(selects[i].value);return k===l.match||(!q.rightImages?.[k]&&!q.rightImages?.[l.match]&&q.right[k]===q.right[l.match]);}),
+   note:"Пары:\n"+q.left.map((l,i)=>(l.text||"Пункт "+(i+1))+" → "+short(l.match)).join("\n")};return;
+ }
+ if(q.type==="point"){
+  const frame=el("div",null,"point"),img=picture(q.image,"Картинка для ответа"),pin=el("span");pin.hidden=true;frame.tabIndex=0;
+  frame.setAttribute("aria-label","Нажми на нужную область. Стрелки перемещают курсор, Enter подтверждает точку.");
+  responses.append(el("small","Нажми на нужную область изображения."),frame);
+  if(!img){responses.append(el("p","Изображение недоступно."));return}
+  frame.append(img,pin);let place=null,keyboard=null;
+  function paint(x,y){pin.style.left=x/img.naturalWidth*100+"%";pin.style.top=y/img.naturalHeight*100+"%";pin.hidden=false;}
+  frame.onclick=e=>{if(handled||!img.naturalWidth)return;const b=img.getBoundingClientRect();place=[(e.clientX-b.left)*img.naturalWidth/b.width,(e.clientY-b.top)*img.naturalHeight/b.height];paint(...place)};
+  frame.onkeydown=e=>{if(handled||!img.naturalWidth||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"," "].includes(e.key))return;e.preventDefault();
+   keyboard=keyboard||place||[img.naturalWidth/2,img.naturalHeight/2];const step=e.shiftKey?1:Math.max(1,Math.floor(img.naturalWidth/40));
+   if(e.key==="Enter"||e.key===" "){place=keyboard.slice();paint(...place);return}
+   keyboard=[Math.max(0,Math.min(img.naturalWidth,keyboard[0]+(e.key==="ArrowLeft"?-step:e.key==="ArrowRight"?step:0))),Math.max(0,Math.min(img.naturalHeight,keyboard[1]+(e.key==="ArrowUp"?-step:e.key==="ArrowDown"?step:0)))];paint(...keyboard);
+  };
+  evaluate=()=>{
+   if(!place)return null;const ns="http://www.w3.org/2000/svg",layer=document.createElementNS(ns,"svg");layer.setAttribute("viewBox","0 0 "+img.naturalWidth+" "+img.naturalHeight);layer.setAttribute("aria-hidden","true");
+   for(const contour of q.regions){const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",contour.map(p=>p.join(",")).join(" "));shape.setAttribute("vector-effect","non-scaling-stroke");layer.append(shape)}
+   frame.insertBefore(layer,pin);return {ok:q.regions.some(p=>inside(...place,p)),note:"Верная область отмечена зелёным."};
+  };return;
+ }
+ const opts=shuffled(q.options.length).map(k=>{
+  const label=el("label",null,"row");const pick=el("input");pick.type=q.correct.length>1?"checkbox":"radio";pick.name="answer";pick.value=String(k);
+  label.append(pick,el("span",q.options[k]||"Картинка"));const im=picture(q.optionImages?.[k],"Вариант ответа");if(im)label.append(im);
+  responses.append(label);return {pick,k,label};
+ });
+ evaluate=()=>{
+  const keys=opts.filter(o=>o.pick.checked).map(o=>o.k);if(!keys.length)return null;
+  const ok=keys.length===q.correct.length&&keys.every(k=>q.correct.includes(k));for(const o of opts)if(q.correct.includes(o.k))o.label.style.borderColor="var(--accent)";
+  return {ok,note:"Верные варианты отмечены рамкой."};
+ };
+}
+function finish(){
+ const actions=el("div",null,"actions");
+ if(missed.length)actions.append(btn("Повторить ошибки ("+missed.length+")",()=>reset(missed,true),"primary"));
+ actions.append(btn("Начать заново",()=>reset(activeRows)));
+ actions.append(btn("Выбрать режим",chooseBlock));
+ const grade=retrying?null:presentImportedGrade(grading,passed,deck.length);
+ screen.replaceChildren(el("small","Попытка завершена"),el("h2",passed+" из "+deck.length+" верно"));
+ if(grade){
+  const caption=grade.grade?"Оценка: "+grade.grade:"", box=el("div",null,"result");
+  const covers=grade.message===caption||grade.grade&&grade.message.toLowerCase().includes(("оценка "+grade.grade).toLowerCase());
+  if(caption&&!covers)box.append(el("b",caption));
+  if(grade.message)box.append(el("p",grade.message));
+  screen.append(box);
+ }
+ screen.append(actions);
+}
+function reset(rows,retry=false){retrying=retry;deck=rows.slice();index=0;passed=0;missed=[];play();window.scrollTo(0,0)}
+const grouped=new Map();
+for(const q of bank){
+ if(!q.block)continue;
+ if(!grouped.has(q.block))grouped.set(q.block,[]);
+ grouped.get(q.block).push(q);
+}
+const blockOptions=[["Весь тест",bank],...grouped.entries()];
+const unassigned=bank.filter(q=>!q.block);
+if(grouped.size&&unassigned.length)blockOptions.push(["Без блока",unassigned]);
+function chooseBlock(){
+ const form=el("form"), label=el("label","Какие блоки"), select=el("select");
+ label.htmlFor="external-test-block";select.id="external-test-block";
+ blockOptions.forEach(([name,rows],i)=>select.add(new Option(name+" · "+rows.length,String(i))));
+ select.value=String(activeScope);
+ if(blockOptions.length<=1){label.hidden=true;select.hidden=true;}
+ const modes=el("fieldset",null,"attempt-modes"), legend=el("legend","Режим");
+ function mode(value,text){
+  const wrap=el("label"),input=el("input");input.type="radio";input.name="portable-plan";input.value=value;
+  wrap.append(input,document.createTextNode(text));return {input,wrap};
+ }
+ const all=mode("all","Все вопросы подряд"),short=mode("short","Короткий тест");
+ all.input.checked=true;modes.append(legend,all.wrap,short.wrap);
+ const counts=el("div",null,"portable-count"), countLabel=el("label","Количество вопросов"), count=el("input"),hint=el("small");
+ countLabel.htmlFor="portable-attempt-count";count.id="portable-attempt-count";count.type="number";count.inputMode="numeric";count.required=true;count.min=1;count.step=1;
+ hint.id="portable-count-hint";hint.setAttribute("role","status");count.setAttribute("aria-describedby",hint.id);counts.append(countLabel,count,hint);
+ const go=el("button","Начать тест","primary");go.type="submit";
+ let plan;
+ const rows=()=>blockOptions[Number(select.value)][1];
+ const updateHint=()=>{
+  const n=Number(count.value);hint.textContent=Number.isInteger(n)&&n>=1&&n<=Number(count.max)?shortAttemptHint(plan,n):"Выбери число от 1 до "+count.max+".";
+ };
+ const syncScope=()=>{plan=planShortAttempt(rows());count.max=rows().length;count.value=grouped.size&&select.value==="0"?plan.blocks:Math.min(10,rows().length);updateHint();};
+ const syncMode=()=>{counts.hidden=!short.input.checked;count.disabled=!short.input.checked;};
+ select.onchange=syncScope;count.oninput=updateHint;all.input.onchange=short.input.onchange=syncMode;syncScope();syncMode();
+ form.onsubmit=e=>{
+  e.preventDefault();activeScope=Number(select.value);
+  activeRows=short.input.checked?planShortAttempt(rows(),Number(count.value)).items:rows();
+  reset(activeRows);
+ };
+ form.append(label,select,modes,counts,go);
+ screen.replaceChildren(el("h2","Как пройти тест"),form);
+}
+chooseBlock();
+</script></body></html>

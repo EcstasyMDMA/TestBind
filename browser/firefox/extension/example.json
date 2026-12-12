@@ -1,0 +1,4 @@
+[
+  {"question":"Какие форматы предназначены для изображений?","options":["PNG","CSS","JPEG","SSH"],"correct":[0,2],"explanation":"PNG и JPEG — форматы изображений."},
+  {"question":"Какая из этих программ предназначена для контроля версий?","options":["Git","FFmpeg","Firefox"],"correct":[0],"explanation":"Git хранит историю изменений файлов проекта."}
+]

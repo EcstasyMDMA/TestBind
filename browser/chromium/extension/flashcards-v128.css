@@ -1,0 +1,48 @@
+.card-save-choices{display:grid;gap:.5rem}
+.card-save-choices button{display:grid;gap:.15rem;text-align:left;min-height:54px}
+.card-save-choices small{font-size:.79em;color:inherit}
+.flash-dialog{width:min(calc(100vw - 1.2rem),40rem)}
+.flash-player{display:grid;gap:.58rem}
+.flash-progress,.flash-controls,.flash-review,.flash-extras{display:flex;align-items:center;flex-wrap:wrap;gap:.42rem}
+.flash-player [hidden]{display:none!important}
+.flash-progress{justify-content:space-between}
+.flash-controls>button,.flash-review>button{flex:1 1 auto}
+.flash-player button{min-height:42px}
+.flash-player button:disabled{opacity:.5}
+.flash-face{box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:.95rem;min-height:8.2rem;max-height:min(44dvh,28rem);overflow:auto;overscroll-behavior:contain;padding:clamp(.68rem,3vw,1rem)}
+.flash-face.flash-back{background:var(--wash);border-color:var(--ink)}
+.flash-parts{margin-top:.45rem;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}
+.flash-part+.flash-part{border-top:1px solid var(--line);padding-top:.36rem;margin-top:.36rem}
+.flash-part img{display:block;max-width:100%;max-height:15rem;object-fit:contain;margin:.3rem auto}
+.flash-hint,.flash-explanation{display:block;color:var(--muted);font-size:.88em;margin:.16rem 0}
+.flash-known{color:var(--ok);border-color:var(--ok)}
+.flash-again{color:var(--warn);border-color:var(--warn)}
+@media(prefers-reduced-motion:no-preference){.flash-face{transition:background-color .14s,border-color .14s}}
+
+/* A stationary deck, with two physical faces on the active card. */
+.flash-deck-view{min-width:0}
+.flash-stage{position:relative;isolation:isolate;margin:.16rem .40rem .24rem;min-width:0}
+.flash-stage.fan-capable{margin-block:.48rem 1.95rem}
+.flash-fan{position:absolute;inset:.22rem .24rem .04rem;z-index:0;pointer-events:none}
+.flash-fan-leaf{position:absolute;inset:0;display:block;border:1px solid var(--line);border-radius:.95rem;background:var(--panel);transform-origin:50% 37%}
+.flash-fan-leaf:nth-child(1){z-index:3;transform:translate(.22rem,.29rem) rotate(3deg);background:color-mix(in srgb,var(--panel) 90%,var(--ink))}
+.flash-fan-leaf:nth-child(2){z-index:2;transform:translate(-.24rem,.44rem) rotate(-4deg);background:color-mix(in srgb,var(--panel) 82%,var(--ink))}
+.flash-fan-leaf:nth-child(3){z-index:1;transform:translate(.19rem,.55rem) rotate(6deg);background:color-mix(in srgb,var(--panel) 91%,var(--ink))}
+.flash-motion{position:relative;z-index:4;perspective:960px}
+.flash-turntable{display:grid;min-width:0;transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .40s cubic-bezier(.38,.03,.23,1)}
+.flash-turntable.is-flipped{transform:rotateY(180deg)}
+.flash-player .flash-turntable.flash-no-turn{transition:none}
+.flash-turntable>.flash-face{grid-area:1/1;min-width:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;scrollbar-width:thin;user-select:text;cursor:pointer;box-shadow:0 .32rem 1rem -.62rem var(--shadow,#0005)}
+.flash-side-front{transform:translateZ(.5px)}
+.flash-turntable>.flash-side-back{transform:rotateY(180deg) translateZ(.5px);background:var(--wash);border-color:var(--ink)}
+.flash-turntable>.flash-face[aria-hidden=true]{pointer-events:none;user-select:none}
+.flash-finished .flash-face{cursor:default}
+.flash-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:420px){
+  .flash-stage{margin-inline:.28rem}
+  .flash-stage.fan-capable{margin-block:.22rem .88rem}
+  .flash-fan-leaf:nth-child(1){transform:translate(.15rem,.26rem) rotate(2.7deg)}
+  .flash-fan-leaf:nth-child(2){transform:translate(-.15rem,.35rem) rotate(-3.5deg)}
+  .flash-fan-leaf:nth-child(3){transform:translate(.08rem,.48rem) rotate(4.8deg)}
+}
+@media(prefers-reduced-motion:reduce){.flash-turntable,.flash-face{transition:none!important}}

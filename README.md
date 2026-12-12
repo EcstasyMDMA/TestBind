@@ -12,6 +12,14 @@
 | Chromium на компьютере | Распакуйте ZIP в постоянную папку. В Chrome откройте `chrome://extensions` (в Edge — `edge://extensions`), включите режим разработчика и загрузите папку с `manifest.json`. |
 | Firefox на компьютере | Сборка для постоянной установки появится в Releases после подписи Mozilla. Если в релизе отдельно есть тестовый ZIP, его можно временно загрузить через `about:debugging` → **This Firefox** → **Load Temporary Add-on**. После перезапуска Firefox загрузку нужно повторить. |
 
+## Исходный код
+
+- [Android 0.10.47](android/)
+- [Firefox 0.10.47](browser/firefox/) и [Chromium 0.10.48](browser/chromium/)
+- [Сервис входа](auth-service/)
+
+[Как собрать](BUILD.md) · [Как предложить исправление](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
+
 ## Что умеет TestBind
 
 - Создавать тесты и наборы карточек, раскладывать их по папкам.

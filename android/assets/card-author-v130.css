@@ -1,0 +1,17 @@
+.create-kind{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:0 0 .65rem}
+.create-kind button{min-height:44px;font-weight:650}
+.create-kind button[aria-selected=true]{background:var(--wash);border-color:var(--ink);color:var(--ink)}
+.card-author-faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.65rem 0}
+.card-author-faces>div{display:grid;gap:.25rem;align-content:start;min-width:0}
+.card-author textarea{box-sizing:border-box;width:100%;min-height:4.7rem;resize:vertical}
+.card-author #card-author-title{width:100%;min-width:0}
+#card-author-list{display:grid;gap:.38rem;padding:0;margin:.3rem 0 .75rem;list-style:none}
+.card-author-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;border:1px solid var(--line);border-radius:.66rem;padding:.5rem .62rem;overflow-wrap:anywhere}
+.card-author-row strong,.card-author-row small{display:block}
+.card-author-row-actions,.card-author-save-area{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.card-author-save-area{border-top:1px solid var(--line);padding-top:.58rem;justify-content:space-between}
+.card-author-row button,.card-author-save-area button{min-height:42px}
+.card-author [hidden]{display:none!important}
+@media(max-width:540px){.card-author-faces{grid-template-columns:1fr}.card-author-save-area>*{min-width:min(11rem,100%)}}
+
+.card-author>label[for="card-author-title"]{display:block;margin-bottom:.35rem}

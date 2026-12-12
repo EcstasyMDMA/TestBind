@@ -1,0 +1,20 @@
+.theme-original-select{display:none!important}
+.theme-select-trigger{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45rem;max-width:100%;min-width:0;min-height:44px;padding:.45rem .68rem;text-align:left}
+.theme-select-value{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.attempt-block-picker>.theme-select-trigger,.attempt-block-picker form>.theme-select-trigger,.preview-block-filter>.theme-select-trigger,.source-select-v10>.theme-select-trigger,.match-row>.theme-select-trigger{width:100%}
+.theme-option-menu{display:grid;gap:.46rem;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+.theme-option-menu:not([open]){display:none}
+.theme-option-menu .theme-modal-heading{padding-bottom:.32rem}
+.theme-option-search{font:inherit;width:100%;min-width:0;min-height:44px;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.6rem;background:var(--bg);color:var(--text)}
+.theme-option-list{display:grid;align-content:start;gap:.35rem;max-height:min(57vh,25rem);overflow:auto;overscroll-behavior:contain;padding:.22rem .28rem;margin:0 -.14rem}
+.theme-option-choice{display:grid;grid-template-columns:minmax(0,1fr) 1em;min-height:44px;text-align:left;gap:.45rem;align-items:center;overflow-wrap:anywhere}
+.theme-option-choice.current{border-color:var(--ink);background:var(--wash);color:var(--ink);font-weight:730}
+.theme-option-check{font-weight:800;color:var(--ink)}
+.theme-option-menu .theme-modal-actions{margin-top:.32rem}
+.theme-neon-chip{padding:.3rem;display:grid;place-items:center;min-height:44px;min-width:2.65rem}
+.theme-neon-chip span{width:1.48rem;height:1.22rem;border:1px solid var(--line);border-radius:.3rem;background:var(--picked-color)}
+.theme-neon-sample{min-height:52px;display:flex;align-items:center;justify-content:center;background:var(--picked-color);color:#090909;border-radius:.62rem}
+.theme-neon-sample output{background:#fff;color:#111;padding:.15rem .38rem;border-radius:.25rem;font-weight:730}
+.theme-neon-palette label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.13rem .5rem;margin-top:.55rem}
+.theme-neon-palette label input{grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:var(--ink)}
+.theme-channel-value{color:var(--ink)}

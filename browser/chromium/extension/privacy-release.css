@@ -1,0 +1,7 @@
+/* The full policy remains readable offline, including in the Android WebView. */
+.testbind-privacy {padding-top:.5rem; padding-bottom:.45rem; margin-top:.45rem; border-top:1px solid var(--line); overflow-wrap:anywhere;}
+.testbind-privacy summary {cursor:pointer; min-height:2.75rem; align-content:center; text-decoration:underline; color:var(--ink);}
+.testbind-privacy summary:focus-visible {outline:2px solid var(--ink); outline-offset:2px;}
+.testbind-privacy h2 {font-size:1rem; margin:1em 0 .4em;}
+.testbind-privacy p {margin:.4em 0;}
+.testbind-privacy a {color:var(--ink); text-decoration:underline;}

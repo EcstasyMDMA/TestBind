@@ -1,0 +1,7 @@
+.pdf-ocr-v104{grid-column:1/-1;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:8px 10px;margin-top:3px}
+.source-row .pdf-ocr-v104{margin-left:0}.pdf-ocr-v104 summary{cursor:pointer;color:var(--ink);font-weight:760}.pdf-ocr-v104 form{display:grid;gap:8px;margin-top:8px}
+.pdf-ocr-v104 p,.pdf-ocr-v104 small{margin:0}.pdf-ocr-v104 p[role="status"]:empty,.pdf-ocr-v104 p[role="alert"]:empty{display:none}
+.pdf-ocr-range{display:grid;gap:3px}.pdf-ocr-range input{padding:9px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-width:0;width:100%;box-sizing:border-box;font:inherit}
+.pdf-ocr-choice{display:flex;align-items:flex-start;gap:8px}.pdf-ocr-choice input{margin-top:3px}
+.pdf-ocr-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pdf-ocr-buttons button{font-size:.82rem;padding-inline:8px;min-height:40px}
+.pdf-ocr-v104 progress{width:100%;accent-color:var(--ink)}

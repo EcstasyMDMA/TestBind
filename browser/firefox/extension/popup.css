@@ -1,0 +1,23 @@
+@font-face{font-family:Hasklig;src:url("fonts/Hasklig-Regular.otf") format("opentype");font-weight:400 599;font-display:swap}
+@font-face{font-family:Hasklig;src:url("fonts/Hasklig-Bold.otf") format("opentype");font-weight:600 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#F3E9D8;--panel:#FFF8EC;--text:#302633;--muted:#675B59;--line:#D9C9B6;--ink:#4C436F;--wash:#EEE6F0;--inverse:#FFF8EC;
+}
+:root.dark{
+  color-scheme:dark;
+  --bg:var(--neon-bg,#080A0B);--panel:var(--neon-panel,#101315);--text:#F2F1FA;--muted:#BCB9CE;
+  --line:var(--neon-outline,#3C4F4F);--ink:var(--neon-ink,#56F5C2);--wash:var(--neon-wash,#1A2221);--inverse:#090A10;
+}
+:root.contrast{--line:var(--text);--muted:var(--text)}
+body{box-sizing:border-box;width:310px;padding:14px;margin:0;background:var(--bg);color:var(--text);font:14px/1.35 Hasklig,system-ui,sans-serif}
+h1{font-size:1.25rem;margin:0;color:var(--ink)}
+button{display:block;width:100%;min-height:42px;margin:7px 0;padding:7px 10px;text-align:left;background:var(--panel);color:var(--text);font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line)}
+button:not(:disabled):hover{border-color:var(--ink);background:var(--wash)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{cursor:wait;opacity:.65}
+#open{background:var(--ink);color:var(--inverse);font-weight:650}
+#open:hover{background:var(--ink);box-shadow:0 0 0 2px var(--line)}
+p{color:var(--muted);margin:.4rem 0 .75rem}
+#note{margin:.65rem 0 0;overflow-wrap:anywhere}
+#note:empty{display:none}

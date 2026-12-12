@@ -1,0 +1,11 @@
+name = "testbind-auth"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = false
+[observability]
+enabled = false
+[vars]
+TESTBIND_ORIGIN = "https://YOUR-AUTH-DOMAIN.EXAMPLE"
+GOOGLE_CLIENT_ID = "YOUR-PUBLIC-WEB-CLIENT-ID"
+# Set GOOGLE_CLIENT_SECRET and TESTBIND_STATE_KEY using Wrangler secrets, never vars.
+# Bind the Worker to the same HTTPS domain using a custom domain route.

@@ -1,0 +1,11 @@
+.question-layout{overflow-wrap:anywhere}
+.question-layout-literal{white-space:pre-wrap}
+.question-layout.question-layout-rich,.saved-key-item .question-layout.question-layout-rich{
+  font-size:1.06rem;font-weight:520;letter-spacing:normal;line-height:1.5;
+}
+.question-layout p,.question-layout blockquote{margin:.32em 0}
+.question-layout ul,.question-layout ol{margin:.4em 0;padding-inline-start:1.45em}
+.question-layout blockquote{border-inline-start:2px solid var(--line);padding-inline-start:.55em}
+.question-layout .question-scheme{display:grid;gap:.13em;width:fit-content;margin:.55em 0;padding:.32em .66em;border-inline-start:2px solid var(--ink);border-radius:.28em;background:var(--wash);color:var(--ink)}
+.question-layout .question-scheme strong{white-space:pre-wrap}
+.question-layout .question-statement{margin-top:.48em}

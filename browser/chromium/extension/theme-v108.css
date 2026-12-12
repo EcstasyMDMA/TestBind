@@ -1,0 +1,62 @@
+@font-face{font-family:"Hasklig";src:url("fonts/Hasklig-Regular.otf") format("opentype");font-weight:400 599;font-style:normal;font-display:swap}
+@font-face{font-family:"Hasklig";src:url("fonts/Hasklig-Bold.otf") format("opentype");font-weight:600 900;font-style:normal;font-display:swap}
+:root {
+  --bg:#F3E9D8;--panel:#FFF8EC;--text:#302633;--muted:#675B59;--line:#D9C9B6;
+  --ink:#4C436F;--wash:#EEE6F0;--ok:#285D44;--warn:#794A27;--bad:#9C303D;--inverse:#FFF8EC;
+  --head:"Hasklig",system-ui,sans-serif;--trim:#9D5161;--shadow:rgba(69,45,38,.10)
+}
+:root.dark{
+  --bg:var(--neon-bg,#080A0B);--panel:var(--neon-panel,#101315);--text:#F2F1FA;--muted:#BCB9CE;
+  --line:var(--neon-outline,#3C4F4F);--ink:var(--neon-ink,#56F5C2);--wash:var(--neon-wash,#1A2221);
+  --ok:#89ECC9;--warn:#FFD68C;--bad:#FFADB9;--inverse:#090A10;
+  --head:"Hasklig",system-ui,sans-serif;--trim:var(--ink);--shadow:rgba(0,0,0,.24)
+}
+:root.contrast{--line:var(--text);--muted:var(--text)}
+body{background:var(--bg);font-family:"Hasklig",system-ui,sans-serif}
+.app-header{background:var(--panel)}
+.app-header .bar{max-width:980px;gap:.55rem;flex-wrap:nowrap}
+.app-header .brand{display:flex;align-items:center;gap:.46rem;color:var(--ink);white-space:nowrap;line-height:1;font-family:var(--head);font-size:clamp(1.25rem,5.6vw,1.8rem);letter-spacing:-.03em}
+.brand svg{flex:none;color:var(--trim)}
+#theme-settings{margin-inline-start:auto;min-height:44px;font-size:.81rem;padding:.42rem .65rem}
+#theme-panel{border-top:1px solid var(--line);background:var(--panel)}
+.theme-panel-inner{max-width:980px;padding:.7rem clamp(14px,4vw,36px) .85rem;margin:auto}
+.theme-controls,.neon-presets{display:flex;gap:.4rem;flex-wrap:wrap}
+.theme-controls button,.neon-presets button{min-height:44px;padding:.4rem .65rem;font-size:.85rem}
+#neon-fields{padding-top:.55rem;margin-top:.7rem;border-top:1px solid var(--line)}
+#neon-fields>label{display:block;color:var(--text);font-weight:730;font-size:.91rem}
+#neon-form{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.22rem 0 .45rem}
+#neon-hex{width:7.6rem;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--text);font-family:"Hasklig",ui-monospace,monospace;padding:.48rem .6rem}
+#neon-picker{min-height:44px;width:3.2rem;background:var(--panel);border:1px solid var(--line);border-radius:.5rem}
+#neon-status{display:block;margin-top:.45rem}
+#neon-status.error{color:var(--bad)}
+h1,h2,.question{font-family:var(--head);letter-spacing:-.033em}
+.library-intro,.panel{border-radius:1rem;box-shadow:0 6px 21px -15px var(--shadow)}
+.library-intro{border-left:3px solid var(--trim);background:var(--panel)}
+.library-intro .badge{color:var(--trim)}
+:root:not(.dark) .library-intro{background:linear-gradient(90deg,rgba(157,81,97,.055),transparent 16px),var(--panel)}
+:root:not(.dark) .saved-row>strong{font:700 1.14rem/1.26 var(--head)}
+:root:not(.dark) .grid>section.panel{border-left:3px solid var(--trim)}
+:root.dark body{background:var(--bg)}
+:root.dark .library-intro{box-shadow:0 0 18px -8px var(--neon-glow)}
+:root.dark .app-header .brand{font-family:var(--head);letter-spacing:.015em}
+:root.dark .badge{font-family:"Hasklig",ui-monospace,monospace}
+:root.dark .fill span{box-shadow:0 0 6px var(--ink)}
+:root.dark button:not(:disabled).primary:hover{box-shadow:0 0 13px var(--neon-glow)}
+@media(max-width:370px){.app-header .brand{gap:.22rem;font-size:1.27rem}.app-header .brand svg{width:26px;height:26px}#theme-settings{padding-inline:.42rem}}
+@media(forced-colors:active){.panel,.library-intro,.app-header,.fill span{box-shadow:none}}
+.library-intro{padding:clamp(.85rem,3.8vw,1.35rem)}
+
+:root{font-size:var(--text-scale,100%)}
+.text-scale-control{display:grid;grid-template-columns:1fr max-content;align-items:center;gap:.12rem .75rem;margin:.75rem 0 0;padding-top:.55rem;border-top:1px solid var(--line);font-size:.92rem}
+.text-scale-control label{font-weight:730}
+.text-scale-control output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:750}
+#text-scale{grid-column:1/-1;width:100%;margin:0;min-height:44px;accent-color:var(--ink);cursor:pointer}
+@media(max-width:500px){
+  .app-tabs button{min-width:0;padding-inline:.15rem;white-space:normal;overflow-wrap:anywhere}
+  .import-dock button{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+  .app-header .bar{flex-wrap:wrap;gap:.32rem}
+  .app-header .brand{font-size:clamp(1rem,6.6vw,1.3rem)}
+  #theme-settings{font-size:.77rem}
+}

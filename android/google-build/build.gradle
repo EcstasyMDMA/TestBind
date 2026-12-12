@@ -1,0 +1,75 @@
+plugins {
+    id 'com.android.application' version '8.10.1'
+}
+
+def manifestInput = file('../AndroidManifest.xml')
+def manifestOutput = layout.buildDirectory.file('generated/testbind-manifest/AndroidManifest.xml')
+def generateTestBindManifest = tasks.register('generateTestBindManifest') {
+    inputs.file(manifestInput)
+    outputs.file(manifestOutput)
+    doLast {
+        def out = manifestOutput.get().asFile
+        out.parentFile.mkdirs()
+        // AGP gets the namespace below; the AAPT2-only build still needs this legacy manifest attribute.
+        out.setText(manifestInput.getText('UTF-8').replaceFirst(/\s+package="app\.cardstest\.offline"/, ''), 'UTF-8')
+    }
+}
+def manifestText = manifestInput.getText('UTF-8')
+def fromManifest = { key ->
+    def found = manifestText =~ /\bandroid:${key}="([^"]+)"/
+    if (!found.find()) throw new GradleException("Missing android:${key} in TestBind manifest")
+    found.group(1)
+}
+def googleClientId = providers.environmentVariable('TESTBIND_GOOGLE_WEB_CLIENT_ID').getOrElse('').trim()
+if (googleClientId && !(googleClientId ==~ /[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com/)) {
+    throw new GradleException('TESTBIND_GOOGLE_WEB_CLIENT_ID must be a public OAuth Web client ID, never a secret or JSON file.')
+}
+def signingPath = providers.environmentVariable('SIGNING_KEYSTORE').getOrElse('')
+def signingFile = providers.environmentVariable('SIGNING_PASSWORD_FILE').getOrElse('')
+def signingAlias = providers.environmentVariable('SIGNING_ALIAS').getOrElse('cards')
+
+android {
+    namespace 'app.cardstest.offline'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.cardstest.offline'
+        minSdk fromManifest('minSdkVersion').toInteger()
+        targetSdk fromManifest('targetSdkVersion').toInteger()
+        versionCode fromManifest('versionCode').toInteger()
+        versionName fromManifest('versionName')
+        resValue 'string', 'testbind_google_web_client_id', googleClientId ? googleClientId : '""'
+    }
+    sourceSets {
+        main {
+            manifest.srcFile manifestOutput.get().asFile
+            java.setSrcDirs(['../src', 'src/main/java'])
+            res.setSrcDirs(['../res'])
+            assets.setSrcDirs(['../assets'])
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    if (signingPath && signingFile) {
+        signingConfigs {
+            installedTestBind {
+                storeFile file(signingPath)
+                storePassword file(signingFile).getText('UTF-8').trim()
+                keyAlias signingAlias
+                keyPassword storePassword
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.installedTestBind
+    }
+    buildTypes.release.minifyEnabled false
+}
+
+tasks.named('preBuild').configure { dependsOn generateTestBindManifest }
+
+dependencies {
+    implementation 'androidx.credentials:credentials:1.6.0'
+    implementation 'com.google.android.gms:play-services-auth:21.1.1'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
+}
