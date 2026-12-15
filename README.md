@@ -4,13 +4,13 @@
 
 ## Скачать и установить
 
-Сборки и инструкция будут доступны в разделе [Releases](https://github.com/EcstasyMDMA/TestBind/releases).
+Сборки для Android и Chromium доступны в [бета-релизе v0.10.48](https://github.com/EcstasyMDMA/TestBind/releases/tag/v0.10.48). Расширение Firefox устанавливается из Mozilla Add-ons.
 
 | Платформа | Установка |
 | --- | --- |
 | Android | Скачайте подписанный APK и откройте его на телефоне. Если TestBind уже установлен, обновите поверх старой версии, чтобы сохранить библиотеку. |
 | Chromium на компьютере | Распакуйте ZIP в постоянную папку. В Chrome откройте `chrome://extensions` (в Edge — `edge://extensions`), включите режим разработчика и загрузите папку с `manifest.json`. |
-| Firefox на компьютере | Сборка для постоянной установки появится в Releases после подписи Mozilla. Если в релизе отдельно есть тестовый ZIP, его можно временно загрузить через `about:debugging` → **This Firefox** → **Load Temporary Add-on**. После перезапуска Firefox загрузку нужно повторить. |
+| Firefox на компьютере | Откройте [TestBind в Mozilla Add-ons](https://addons.mozilla.org/addon/testbind/) и нажмите «Добавить в Firefox». |
 
 ## Исходный код
 
